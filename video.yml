@@ -1,0 +1,19 @@
+name: Make video
+on: workflow_dispatch
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm init -y && npm i playwright
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: node record.js
+      - run: ffmpeg -y -ss $(cat out/start.txt) -t 46 -i out/*.webm -vf "fps=30,scale=1080:1920" -c:v libx264 -pix_fmt yuv420p -crf 18 arako-vpn.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arako-vpn-video
+          path: arako-vpn.mp4

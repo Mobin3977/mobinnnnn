@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arako VPN | موشن گرافی</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1642;--ink:#f4f6ff;--mute:#9fabe0;--cy:#38e1ff;--sf:#ffc34d;--rd:#ff6b6b;--gr:#5ef2a8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#070b24;color:var(--ink);font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden}
+.stage{position:relative;container-type:size;width:min(100vw,calc((100vh - 70px)*9/16));aspect-ratio:9/16;background:
+radial-gradient(60% 50% at 10% 5%,rgba(255,95,162,.3),transparent 70%),radial-gradient(60% 50% at 100% 40%,rgba(139,92,255,.3),transparent 70%),radial-gradient(60% 45% at 0% 60%,rgba(56,225,255,.22),transparent 70%),
+radial-gradient(65% 45% at 90% 100%,rgba(255,159,67,.3),transparent 70%),var(--bg);overflow:hidden;border-radius:14px}
+.orbit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.orbit i{position:absolute;border:.25cqmin dashed rgba(159,171,224,.18);border-radius:50%;animation:spin 60s linear infinite}
+.orbit i:nth-child(1){width:70cqmin;height:70cqmin}
+.orbit i:nth-child(2){width:105cqmin;height:105cqmin;animation-duration:90s;animation-direction:reverse}
+.orbit i:nth-child(3){width:145cqmin;height:145cqmin;animation-duration:130s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5cqmin;padding:7cqmin;text-align:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.sc.on{opacity:1;visibility:visible}
+.ttl{font-size:9cqmin;font-weight:900;line-height:1.35;background:linear-gradient(90deg,#fff 30%,var(--cy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:4.6cqmin;color:var(--mute);font-weight:600;line-height:1.6}
+.big{font-size:26cqmin;font-weight:900;line-height:1;color:var(--cy);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.in{opacity:0}
+.on .in{animation:pop .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+@keyframes pop{from{opacity:0;transform:translateY(3cqmin) scale(.95)}to{opacity:1;transform:none}}
+.on .rv{animation:rv .9s cubic-bezier(.7,0,.2,1) var(--d,0s) both}
+@keyframes rv{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(-2cqmin)}}
+.paused *{animation-play-state:paused!important}
+.sc:nth-of-type(2){--cy:#ff5fa2}.sc:nth-of-type(3){--cy:#ff9f43}.sc:nth-of-type(4){--cy:#a78bfa}.sc:nth-of-type(6){--cy:#4da3ff}.sc:nth-of-type(8){--cy:#ff5fa2}.sc:nth-of-type(10){--cy:#5ef2a8}.sc:nth-of-type(11){--cy:#ff9f43}
+.cta{font-size:6.2cqmin;font-weight:900;padding:3cqmin 7cqmin;border-radius:8cqmin;background:linear-gradient(90deg,#ff5fa2,#ff9f43);color:#fff;box-shadow:0 0 5cqmin rgba(255,95,162,.6)}
+.on .cta.in{animation:pop .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,pulse 1.4s ease-in-out 3.2s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.tg{display:flex;align-items:center;gap:3cqmin;direction:ltr}.tg svg{width:14cqmin}.tg div{display:flex;flex-direction:column;gap:.8cqmin;font-size:5.6cqmin;font-weight:800;text-align:left}
+.row{display:flex;flex-wrap:wrap;gap:1.6cqmin;justify-content:center;max-width:90cqmin}
+.chip{font-size:4cqmin;font-weight:600;padding:1.1cqmin 2.6cqmin;border-radius:5cqmin;border:.3cqmin solid var(--cy);background:color-mix(in srgb,var(--cy) 14%,transparent);direction:ltr}
+.chip:nth-child(4n+1){--cy:#ff5fa2}.chip:nth-child(4n+2){--cy:#ffc34d}.chip:nth-child(4n+3){--cy:#5ef2a8}
+.chip.f{direction:rtl}
+.dot{width:4.6cqmin;height:4.6cqmin;border-radius:50%;background:var(--cy);opacity:0}
+.on .dot{animation:dot .5s var(--d,0s) both}
+@keyframes dot{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+.grid{display:flex;flex-wrap:wrap;gap:1.6cqmin;justify-content:center;width:88cqw}
+.srv{width:5.4cqmin;height:5.4cqmin;border-radius:1cqmin;background:rgba(159,171,224,.2);transition:background .25s,box-shadow .25s}
+.srv.l{--k:var(--cy);background:var(--k);box-shadow:0 0 1.6cqmin var(--k)}.srv.l:nth-child(4n+1){--k:#ff5fa2}.srv.l:nth-child(4n+2){--k:#ffc34d}.srv.l:nth-child(4n+3){--k:#5ef2a8}
+.bars{display:flex;align-items:flex-end;gap:.8cqmin;height:20cqmin;direction:ltr}
+.bars span{width:1.2cqmin;background:var(--gr);border-radius:.5cqmin;transform-origin:bottom;transform:scaleY(0)}
+.on .bars span{animation:grow .5s var(--d,0s) both}
+@keyframes grow{to{transform:scaleY(1)}}
+.lane{width:min(86cqw,100cqmin);text-align:right}
+.lane b{display:block;font-size:4.2cqmin;margin-bottom:1cqmin;font-weight:600}
+.track{height:5cqmin;border-radius:3cqmin;background:rgba(255,255,255,.1);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:inherit}
+.ip{font-size:10cqmin;font-weight:800;direction:ltr;letter-spacing:.3cqmin;padding:2.4cqmin 5cqmin;border:.4cqmin solid var(--cy);border-radius:2.4cqmin;background:color-mix(in srgb,var(--cy) 14%,transparent);min-width:72cqmin;font-variant-numeric:tabular-nums}
+.ip u{text-decoration:none;display:inline-block;width:.5cqmin;height:9cqmin;background:var(--sf);vertical-align:middle;margin-inline-start:.6cqmin;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+svg{display:block;overflow:visible}
+.logo{width:40cqmin}
+.logo .sh{fill:rgba(56,225,255,.12);stroke:var(--cy);stroke-width:3;stroke-dasharray:320;stroke-dashoffset:320}
+.on .logo .sh{animation:draw 1.4s ease .2s forwards}
+.logo .a{fill:none;stroke:var(--sf);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120}
+.on .logo .a{animation:draw 1s ease 1s forwards}
+.logo .rg{fill:none;stroke:var(--cy);stroke-width:.8;opacity:0;transform-origin:60px 60px}
+.on .logo .rg{animation:ring 2.4s ease-out var(--d,1.2s) infinite}
+@keyframes ring{from{opacity:.7;transform:scale(.9)}to{opacity:0;transform:scale(1.9)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.brand{font-size:14cqmin;font-weight:900;direction:ltr;letter-spacing:.4cqmin}
+.wave{width:min(88cqw,100cqmin)}
+.wave .n{fill:none;stroke:var(--rd);stroke-width:3;stroke-linejoin:round;stroke-dasharray:34 12;animation:dash .6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-46}}
+.wave .s{fill:none;stroke:var(--cy);stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+.on .wave .s{animation:draw 1.6s ease .5s forwards}
+.ctl{display:flex;align-items:center;gap:10px;width:min(100vw - 16px,720px);padding-inline:8px}
+.ctl button{font:inherit;font-size:14px;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:6px 14px;cursor:pointer}
+.ctl button:hover{background:rgba(255,255,255,.16)}
+.ctl button:focus-visible,.seg:focus-visible{outline:2px solid var(--sf);outline-offset:2px}
+.segs{flex:1;display:flex;gap:4px;direction:rtl}
+.seg{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.15);border:0;padding:0;cursor:pointer;overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--cy)}
+@media (prefers-reduced-motion:reduce){.orbit i,.ip u,.logo .rg{animation:none}.on .in,.on .rv,.on .dot,.on .bars span{animation-duration:.01s;animation-delay:0s}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+<div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<section class="sc" data-d="3.8" aria-label="لوگو">
+  <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="rg" cx="60" cy="60" r="50" style="--d:1.2s"/><circle class="rg" cx="60" cy="60" r="50" style="--d:2.4s"/>
+    <path class="sh" d="M60 14 L98 29 V62 C98 85 81 99 60 108 C39 99 22 85 22 62 V29 Z"/>
+    <path class="a" d="M43 78 L60 38 L77 78 M49.5 65 H70.5"/>
+  </svg>
+  <h1 class="brand in" style="--d:1.2s">Arako VPN</h1>
+  <p class="sub in" style="--d:1.6s">اینترنتی که عاشقش می‌شوید</p>
+</section>
+
+<section class="sc" data-d="3.6">
+  <h2 class="ttl rv">حجم دلخواه، بالای ۱۰ گیگ</h2>
+  <div class="big in" style="--d:.3s" id="gb">+۰ GB</div>
+  <p class="sub in" style="--d:.6s">بدون محدودیت تعداد کاربر</p>
+  <div class="row" id="users"></div>
+</section>
+
+<section class="sc" data-d="3.4">
+  <h2 class="ttl rv">پایداری کامل در اختلال اینترنت</h2>
+  <svg class="wave in" style="--d:.3s" viewBox="0 0 400 150" aria-hidden="true">
+    <polyline class="n" points="0,35 30,10 55,55 80,8 110,60 140,20 170,50 200,5 230,62 260,25 290,55 320,12 350,58 400,30"/>
+    <path class="s" d="M0 115 H400"/>
+  </svg>
+  <p class="sub in" style="--d:.8s">خط قرمز اینترنت معمولی؛ خط آبی Arako: بدون افت</p>
+</section>
+
+<section class="sc" data-d="3.4">
+  <h2 class="ttl rv">آی‌پی ثابت</h2>
+  <div class="ip in" style="--d:.3s"><span id="ip"></span><u></u></div>
+  <p class="sub in" style="--d:.7s">همیشه همان آدرس؛ مناسب حساب‌ها و کار حرفه‌ای</p>
+</section>
+
+<section class="sc" data-d="3.4">
+  <h2 class="ttl rv">سازگار با تمام کلاینت‌ها</h2>
+  <div class="row st">
+    <span class="chip in">Android</span><span class="chip in">iOS</span><span class="chip in">Windows</span><span class="chip in">macOS</span><span class="chip in">Linux</span><span class="chip in">v2rayNG</span><span class="chip in">Hiddify</span><span class="chip in">Streisand</span>
+  </div>
+</section>
+
+<section class="sc" data-d="4">
+  <h2 class="ttl rv">شارژ اضطراری بعد از پایان حجم</h2>
+  <svg width="30cqmin" viewBox="0 0 200 200" class="in" style="--d:.3s;width:50cqmin" aria-hidden="true">
+    <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>
+    <circle id="ring" cx="100" cy="100" r="80" fill="none" stroke="#38e1ff" stroke-width="14" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+  </svg>
+  <p class="sub" id="topup" style="min-height:1.6em">حجم رو به پایان است</p>
+</section>
+
+<section class="sc" data-d="3.2">
+  <h2 class="ttl rv">بدون قطعی، تضمینی</h2>
+  <div class="big in" style="--d:.3s;color:var(--gr)" id="up">۰٪</div>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+</section>
+
+<section class="sc" data-d="3.2">
+  <h2 class="ttl rv">سرعت بیش از حد</h2>
+  <div class="lane in" style="--d:.3s"><b>اینترنت معمولی</b><div class="track"><i id="b1" style="background:var(--mute)"></i></div></div>
+  <div class="lane in" style="--d:.5s"><b>Arako VPN</b><div class="track"><i id="b2" style="background:linear-gradient(270deg,var(--cy),var(--sf));box-shadow:0 0 3cqmin var(--cy)"></i></div></div>
+</section>
+
+<section class="sc" data-d="3.6">
+  <h2 class="ttl rv">سرورهای قدرتمند در سراسر جهان</h2>
+  <div class="big in" style="--d:.3s" id="sv">۰</div>
+  <p class="sub in" style="--d:.5s">سرور در ۷۴ کشور دنیا، با پینگ زیر ۱۰۰</p>
+  <div class="grid" id="grid" aria-hidden="true"></div>
+</section>
+
+<section class="sc" data-d="3.2">
+  <h2 class="ttl rv">جوابگوی بازی آنلاین روی سیستم</h2>
+  <div class="big in" style="--d:.3s" id="ping">۲۴۰ ms</div>
+  <p class="sub in" style="--d:.6s">بدون لگ، با پینگ پایین</p>
+</section>
+
+<section class="sc" data-d="3.2">
+  <h2 class="ttl rv">پشتیبانی ۲۴ ساعته</h2>
+  <svg class="in" style="--d:.3s;width:46cqmin" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="88" fill="rgba(56,225,255,.08)" stroke="var(--cy)" stroke-width="4"/>
+    <g id="ticks" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"></g>
+    <line id="hand" x1="100" y1="100" x2="100" y2="36" stroke="var(--sf)" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="8" fill="var(--sf)"/>
+  </svg>
+  <p class="sub in" style="--d:.6s">هر ساعت از شبانه‌روز، یک پیام فاصله دارید</p>
+</section>
+
+<section class="sc" data-d="7.5">
+  <svg class="logo in" style="width:24cqmin" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14 L98 29 V62 C98 85 81 99 60 108 C39 99 22 85 22 62 V29 Z" fill="rgba(56,225,255,.12)" stroke="#38e1ff" stroke-width="3"/><path d="M43 78 L60 38 L77 78 M49.5 65 H70.5" fill="none" stroke="#ffc34d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 class="brand in" style="--d:.2s">Arako VPN</h2>
+  <div class="row st">
+    <span class="chip f in">حجم بالای ۱۰ گیگ</span><span class="chip f in">بدون محدودیت کاربر</span><span class="chip f in">آی‌پی ثابت</span><span class="chip f in">همهٔ کلاینت‌ها</span><span class="chip f in">شارژ اضطراری</span><span class="chip f in">۲۰۶ سرور از ۷۴ کشور</span><span class="chip f in">مناسب گیم</span><span class="chip f in">پشتیبانی ۲۴ ساعته</span>
+  </div>
+  <p class="sub in" style="--d:1.6s">پایدار در اختلال، سریع و بدون قطعی</p>
+  <div class="cta in" style="--d:2.2s">همین حالا اشتراک بگیرید</div>
+  <div class="tg in" style="--d:2.6s"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2AABEE"/><path d="M10.5 23.6 35.8 13.8c1.2-.4 2.2.3 1.8 2l-4.3 20.2c-.3 1.4-1.2 1.8-2.4 1.1l-6.6-4.9-3.2 3.1c-.4.4-.7.7-1.3.7l.5-6.7 12.2-11c.5-.5-.1-.7-.8-.3L14.2 27.6l-6.5-2c-1.4-.4-1.4-1.4.3-2.1z" fill="#fff"/></svg><div><span>@mobin_377</span><span>@arako13</span></div></div>
+</section>
+</main>
+
+<div class="ctl">
+  <button id="pp" type="button">توقف</button>
+  <button id="rp" type="button">از اول</button>
+  <div class="segs" id="segs"></div>
+</div>
+
+<script>
+(function(){
+var fa=function(n){return Number(n).toLocaleString('fa-IR',{useGrouping:false})};
+var $=function(i){return document.getElementById(i)};
+var stage=$('stage'),S=[].slice.call(document.querySelectorAll('.sc'));
+var D=S.map(function(s){return parseFloat(s.dataset.d)});
+var starts=[],total=0;D.forEach(function(d){starts.push(total);total+=d});
+var ease=function(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+var clamp=function(x){return Math.max(0,Math.min(1,x))};
+
+// stagger for rows
+[].forEach.call(document.querySelectorAll('.st'),function(r){[].forEach.call(r.children,function(c,i){c.style.setProperty('--d',(0.35+i*0.12)+'s')})});
+// dots, bars, servers, ticks
+var u=$('users');for(var i=0;i<18;i++){var d=document.createElement('span');d.className='dot';d.style.setProperty('--d',(0.9+i*0.07)+'s');u.appendChild(d)}
+var b=$('bars');for(i=0;i<40;i++){var s=document.createElement('span');s.style.height=(55+((i*37)%45))+'%';s.style.setProperty('--d',(0.5+i*0.04)+'s');b.appendChild(s)}
+var g=$('grid');for(i=0;i<74;i++){var v=document.createElement('span');v.className='srv';g.appendChild(v)}
+var srv=[].slice.call(g.children);
+var tk=$('ticks');for(i=0;i<24;i++){var a=i*15*Math.PI/180,l=document.createElementNS('http://www.w3.org/2000/svg','line'),r1=i%6?80:74;
+l.setAttribute('x1',100+Math.sin(a)*r1);l.setAttribute('y1',100-Math.cos(a)*r1);l.setAttribute('x2',100+Math.sin(a)*86);l.setAttribute('y2',100-Math.cos(a)*86);tk.appendChild(l)}
+// segments
+var segs=$('segs'),fills=[];
+S.forEach(function(_,i){var sb=document.createElement('button');sb.className='seg';sb.type='button';sb.setAttribute('aria-label','صحنه '+fa(i+1));var f=document.createElement('i');sb.appendChild(f);fills.push(f);sb.onclick=function(){t=starts[i];cur=-1;if(!playing)render()};segs.appendChild(sb)});
+
+var ipText='۲۰۳.۰.۱۱۳.۷';
+var T=[
+null,
+function(p){$('gb').textContent='+'+fa(Math.round(ease(p/0.5)*10))+' GB'},
+null,
+function(p){$('ip').textContent=ipText.slice(0,Math.round(clamp((p-0.1)/0.5)*ipText.length))},
+null,
+function(p){
+  var r=$('ring'),t=$('topup'),C=502.65,rem,col='#38e1ff',msg='حجم رو به پایان است';
+  if(p<0.35){rem=1-ease(p/0.35);if(rem<0.3){col='#ff6b6b'}}
+  else if(p<0.5){rem=0;col='#ff6b6b';msg='حجم تمام شد'}
+  else{rem=ease((p-0.5)/0.4)*0.6;col='#ffc34d';msg='شارژ اضطراری فعال شد، بدون قطع اتصال'}
+  r.setAttribute('stroke-dashoffset',C*(1-rem));r.setAttribute('stroke',col);t.textContent=msg},
+function(p){$('up').textContent=fa(Math.round(ease(p/0.6)*100))+'٪'},
+function(p){$('b1').style.width=(ease(clamp((p-0.1)/0.9))*24)+'%';$('b2').style.width=(ease(clamp((p-0.1)/0.45))*100)+'%'},
+function(p){var q=clamp((p-0.1)/0.6),n=Math.round(q*74);$('sv').textContent=fa(Math.round(q*206));srv.forEach(function(e,i){e.classList.toggle('l',i<n)})},
+function(p){var e=ease(p/0.75),n=Math.round(240-140*e);$('ping').textContent=(p>0.8?'زیر ':'')+fa(p>0.8?100:n)+' ms'},
+function(p){$('hand').setAttribute('transform','rotate('+(p*720)+' 100 100)')},
+null];
+
+var t=0,cur=-1,playing=true,last=performance.now(),pp=$('pp');
+function show(i){
+  if(i===cur)return;
+  if(cur>=0)S[cur].classList.remove('on');
+  cur=i;S[i].classList.remove('on');void S[i].offsetWidth;S[i].classList.add('on');
+}
+function render(){
+  var i=0;for(var k=0;k<S.length;k++){if(t>=starts[k])i=k}
+  show(i);
+  var p=clamp((t-starts[i])/D[i]);
+  if(T[i])T[i](p);
+  fills.forEach(function(f,k){f.style.width=(k<i?100:k===i?p*100:0)+'%'});
+}
+function frame(now){
+  var dt=Math.min(0.1,(now-last)/1000);last=now;
+  if(playing){t+=dt;if(t>=total){t=total-0.001;playing=false;pp.textContent='پخش';stage.classList.add('paused')}}
+  render();requestAnimationFrame(frame);
+}
+pp.onclick=function(){
+  if(!playing&&t>=total-0.01){t=0;cur=-1}
+  playing=!playing;pp.textContent=playing?'توقف':'پخش';stage.classList.toggle('paused',!playing);
+};
+$('rp').onclick=function(){t=0;cur=-1;playing=true;pp.textContent='توقف';stage.classList.remove('paused')};
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

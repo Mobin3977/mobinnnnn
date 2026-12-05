@@ -1,0 +1,23 @@
+const { chromium } = require('playwright');
+const fs = require('fs');
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({
+    viewport: { width: 1080, height: 1920 },
+    recordVideo: { dir: 'out', size: { width: 1080, height: 1920 } }
+  });
+  const page = await ctx.newPage();
+  const t0 = Date.now();
+  await page.goto('file://' + process.cwd() + '/index.html', { waitUntil: 'networkidle' });
+  // hide the control bar and make the stage fill the whole 9:16 frame
+  await page.addStyleTag({ content: '.ctl{display:none!important}.stage{width:100vw!important;height:100vh!important;aspect-ratio:auto!important;border-radius:0!important}' });
+  await page.evaluate(() => document.fonts.ready);
+  // restart the animation so it begins after fonts are loaded
+  await page.evaluate(() => document.getElementById('rp').click());
+  const start = (Date.now() - t0) / 1000;
+  await page.waitForTimeout(47000);
+  await ctx.close();
+  await browser.close();
+  fs.writeFileSync('out/start.txt', String(start));
+})();
